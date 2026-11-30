@@ -15,7 +15,7 @@
 	<properties>
 		<java.version>25</java.version>
 		<spring-ai.version>2.1.0</spring-ai.version>
-        <springdoc-openapi.version>3.2.0</springdoc-openapi.version>
+        <springdoc-openapi.version>3.2.1</springdoc-openapi.version>
         <mockwebserver.version>5.5.1</mockwebserver.version>
         <cloud-logging.version>7.3.0</cloud-logging.version>
 	</properties>
