@@ -65,6 +65,19 @@ class GeocoderServiceTest {
     }
 
     @Test
+    @DisplayName("Should send the search text and limit as v3 parameters")
+    void handleGeocodeRequest_shouldSendTextAsQ() throws InterruptedException {
+        mockWebServer.enqueue(new MockResponse.Builder()
+            .body(TestFixtures.createEmptyGeocoderResponse()).build());
+
+        geocoderService.handleGeocodeRequest("Oslo S", 5);
+
+        var url = mockWebServer.takeRequest().getUrl();
+        assertThat(url.queryParameter("q")).isEqualTo("Oslo S");
+        assertThat(url.queryParameter("limit")).isEqualTo("5");
+    }
+
+    @Test
     @DisplayName("Should throw ValidationException when text is null")
     void handleGeocodeRequest_withNullText_shouldThrowValidationException() {
         assertThatThrownBy(() -> geocoderService.handleGeocodeRequest(null, 5))
@@ -234,7 +247,7 @@ class GeocoderServiceTest {
         return """
             {"type":"FeatureCollection","features":[{"type":"Feature",
               "geometry":{"type":"Point","coordinates":[9.974052,57.596282]},
-              "properties":{"id":"%s","name":"Hirtshals Fjordlineterminalen"}}]}
+              "properties":{"id":"%s","names":{"default":"Hirtshals Fjordlineterminalen"}}}]}
             """.formatted(id);
     }
 

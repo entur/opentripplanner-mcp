@@ -356,7 +356,7 @@ class TripSearchToolUnitTest {
         // Arrange
         Map<String, Object> mockResponse = new HashMap<>();
         mockResponse.put("features", List.of(
-            Map.of("properties", Map.of("name", "Oslo S"))
+            Map.of("properties", Map.of("names", Map.of("default", "Oslo S")))
         ));
 
         when(geocoderService.handleGeocodeRequest(anyString(), anyInt()))

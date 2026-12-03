@@ -77,11 +77,11 @@ The server integrates with Entur's public APIs:
 
 - **Development** (default):
   - Journey Planner: https://api.dev.entur.io/journey-planner/v3/graphql
-  - Geocoder: https://api.dev.entur.io/geocoder/v2/autocomplete
+  - Geocoder: https://api.dev.entur.io/geocoder/v3/autocomplete
 
 - **Production**:
   - Journey Planner: https://api.entur.io/journey-planner/v3/graphql
-  - Geocoder: https://api.entur.io/geocoder/v2/autocomplete
+  - Geocoder: https://api.entur.io/geocoder/v3/autocomplete
 
 ## Getting Started
 
@@ -168,7 +168,7 @@ Example with environment variables:
 ```bash
 export SERVER_PORT=8080
 export ORG_ENTUR_OTP_URL=https://api.entur.io/journey-planner/v3/graphql
-export ORG_ENTUR_GEOCODER_URL=https://api.entur.io/geocoder/v2/autocomplete
+export ORG_ENTUR_GEOCODER_URL=https://api.entur.io/geocoder/v3/autocomplete
 mvn spring-boot:run
 ```
 
