@@ -65,7 +65,7 @@ public class GeocoderService {
 
         // Create the geocoder URL with parameters
         String encodedText = URLEncoder.encode(text, StandardCharsets.UTF_8);
-        String requestUrl = String.format("%s?text=%s", geocodeURL, encodedText);
+        String requestUrl = String.format("%s?q=%s&limit=%d", geocodeURL, encodedText, validatedMaxResults);
 
         // Make the request
         HttpRequest request = HttpRequest.newBuilder()
@@ -154,11 +154,9 @@ public class GeocoderService {
         Map<String, Object> properties = extractMap(feature, "properties", location, "feature");
 
         String name = "location";
-        if (properties.containsKey("name")) {
-            Object nameObj = properties.get("name");
-            if (nameObj instanceof String && !((String) nameObj).isEmpty()) {
-                name = (String) nameObj;
-            }
+        if (properties.get("names") instanceof Map<?, ?> names
+                && names.get("default") instanceof String defaultName && !defaultName.isEmpty()) {
+            name = defaultName;
         }
 
         // Keep the stop ID when the hit is a stop: OTP routes from a stop ID directly, while a

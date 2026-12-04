@@ -34,8 +34,7 @@ public class TestFixtures {
                         "coordinates": [%.6f, %.6f]
                     },
                     "properties": {
-                        "name": "%s",
-                        "label": "%s"
+                        "names": {"default": "%s", "display": "%s"}
                     }
                 }]
             }
@@ -59,7 +58,7 @@ public class TestFixtures {
                         "coordinates": [10.%d, 59.%d]
                     },
                     "properties": {
-                        "name": "Location %d"
+                        "names": {"default": "Location %d"}
                     }
                 }
                 """, i, i, i));
@@ -273,8 +272,7 @@ public class TestFixtures {
                     },
                     "properties": {
                         "id": "%s",
-                        "name": "%s",
-                        "label": "%s"
+                        "names": {"default": "%s", "display": "%s"}
                     }
                 }]
             }

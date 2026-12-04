@@ -6,6 +6,6 @@ common:
 configmap:
   urls:
     otp: https://api.dev.entur.io/journey-planner/v3/graphql
-    geocoder: https://api.dev.entur.io/geocoder/v2/autocomplete
+    geocoder: https://api.dev.entur.io/geocoder/v3/autocomplete
     vehiclesWs: wss://api.dev.entur.io/realtime/v2/vehicles/subscriptions
     mobility: https://api.dev.entur.io/mobility/v2/graphql
