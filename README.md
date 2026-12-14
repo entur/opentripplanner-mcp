@@ -282,4 +282,6 @@ This is a project by Entur for integrating OpenTripPlanner with AI agents throug
 
 ## License
 
-Please check with Entur for licensing information.
+Licensed under the EUPL-1.2. See [LICENSE.txt](LICENSE.txt).
+
+The files in `src/main/resources/app/vendor/` are third-party code and keep their own licenses.
